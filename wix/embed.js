@@ -14,9 +14,14 @@ var l=d.createElement('link');l.rel='stylesheet';l.href=base+'assets/css/bridge.
 var w=d.createElement('link');w.rel='stylesheet';w.href=base+'wix/wix.css';d.head.appendChild(w);
 /* in-page links (#fit, #talk ...): the target may sit in a sibling slice, so ask the slice that shows it to scroll */
 var bc=null;try{bc=new BroadcastChannel('bridge-'+page)}catch(e){}
+var ua=navigator.userAgent,wk=/AppleWebKit/.test(ua)&&!/Chrome\/|Chromium|Android|Edg\//.test(ua);
 function absY(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
 function go(id,sm){var el=d.getElementById(id);if(!el)return false;var H=win.innerHeight/zm(),y=absY(el)-part*H;
- if(y<0||y>=H-1)return false;el.scrollIntoView({behavior:sm?'smooth':'auto',block:'start'});return true}
+ if(y<0||y>=H-1)return false;
+ /* Safari's engine (every iPhone browser) will not let an embed's scrollIntoView move the Wix page, but its built-in
+    #fragment jump does; it runs here, in the slice that shows the target, so it lands on the right section */
+ if(wk){try{location.replace('#'+encodeURIComponent(id));return true}catch(x){}}
+ el.scrollIntoView({behavior:sm?'smooth':'auto',block:'start'});return true}
 d.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;
  var id=decodeURIComponent(a.getAttribute('href').slice(1));if(!id)return;e.preventDefault();
  var sm=!(win.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);if(!go(id,sm)&&bc)bc.postMessage({id:id,sm:sm});});
