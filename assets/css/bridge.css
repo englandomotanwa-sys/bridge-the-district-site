@@ -583,7 +583,7 @@ button{font:inherit;color:inherit}
 .hero-h .l1,.hero-h .l2{display:block}
 .hero-h .l2{color:var(--yellow)}
 .hero-h span{opacity:0;transform:translateY(.25em);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.hero-h .l2{transition-delay:.18s}
+.hero-h .l2{transition-delay:0s}
 .hero-go .hero-h span,.no-js .hero-h span{opacity:1;transform:none}
 .hero-lines{position:relative;margin:clamp(28px,4vw,56px) 0 0;height:clamp(64px,9vw,150px)}
 .hero-lines svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
