@@ -72,7 +72,7 @@
       store('bridge-intro', '1');
       var done = false;
       var finish = function () { if (done) return; done = true; intro.remove(); heroGo(); linesGo(); };
-      setTimeout(heroGo, 760); /* as the intro starts to lift, so both headline lines rise together in view */
+      setTimeout(heroGo, 150); /* the headline settles under the intro, so the lift reveals it whole; the lines draw after */
       intro.addEventListener('animationend', function (e) { if (e.target === intro) finish(); });
       intro.addEventListener('click', function () { intro.classList.add('skip-now'); setTimeout(finish, 320); });
       d.addEventListener('keydown', function k() { intro.classList.add('skip-now'); setTimeout(finish, 320); d.removeEventListener('keydown', k); });
