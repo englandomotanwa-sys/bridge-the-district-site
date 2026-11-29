@@ -210,7 +210,7 @@
       });
       var topic = f.querySelector('select'), subj = f.dataset.subject + (topic && topic.value ? ' | ' + topic.options[topic.selectedIndex].text : '');
       var url = 'mailto:' + f.dataset.mailto + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines.join('\n'));
-      var a = d.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; d.body.appendChild(a); a.click(); a.remove();
+      var a = d.createElement('a'); a.href = url; a.target = '_top'; d.body.appendChild(a); a.click(); a.remove();
       var s = $('.status', f); if (s) s.textContent = 'Your email app should open with the message ready to send. If it does not, write to ' + f.dataset.mailto + '.';
     });
   });
