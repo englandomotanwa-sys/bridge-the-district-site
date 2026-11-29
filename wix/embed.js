@@ -8,7 +8,8 @@ function zm(){return parseFloat(h.style.zoom)||1}
 function slice(){if(part)d.body.style.transform='translateY('+(-part*win.innerHeight/zm())+'px)';}
 win.addEventListener('resize',slice);
 /* only the first slice plays the intro; otherwise a later slice can mark it as seen first */
-if(part)h.setAttribute('data-skip-intro','');
+/* the intro plays on every visit to the homepage (it is about a second long and a click skips it) */
+if(part)h.setAttribute('data-skip-intro','');else{try{sessionStorage.removeItem('bridge-intro')}catch(e){}}
 var m=d.createElement('meta');m.name='viewport';m.content='width=device-width,initial-scale=1';d.head.appendChild(m);
 var l=d.createElement('link');l.rel='stylesheet';l.href=base+'assets/css/bridge.css';d.head.appendChild(l);
 var w=d.createElement('link');w.rel='stylesheet';w.href=base+'wix/wix.css';d.head.appendChild(w);
