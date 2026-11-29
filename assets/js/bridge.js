@@ -51,12 +51,27 @@
   /* ---------- intro: about one second, once per session ---------- */
   var intro = $('.intro');
   function heroGo() { requestAnimationFrame(function () { root.classList.add('hero-go'); }); }
+  /* the three lines draw only once the intro is gone and the lines are on screen, so the visitor sees them draw:
+     inline styles hold them undrawn, and clearing the styles lets the CSS transitions run */
+  var held = $$('.hero-lines .hl, .hero-lines .hn, .hl-lab');
+  if (!reduce) held.forEach(function (el) { if (el.classList.contains('hl')) el.style.strokeDashoffset = '1'; else el.style.opacity = '0'; });
+  var linesStarted = false;
+  function linesGo() {
+    if (linesStarted) return; linesStarted = true;
+    var hl = $('.hero-lines');
+    var go = function () { requestAnimationFrame(function () { held.forEach(function (el) { el.style.strokeDashoffset = ''; el.style.opacity = ''; }); }); };
+    if (!hl || reduce || !('IntersectionObserver' in window)) { go(); return; }
+    var lo = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) { if (es[i].isIntersecting) { lo.disconnect(); setTimeout(go, 200); return; } }
+    }, { threshold: 0.5 });
+    lo.observe(hl);
+  }
   if (intro) {
-    if (reduce || root.hasAttribute('data-skip-intro') || store('bridge-intro') === '1') { intro.remove(); heroGo(); }
+    if (reduce || root.hasAttribute('data-skip-intro') || store('bridge-intro') === '1') { intro.remove(); heroGo(); linesGo(); }
     else {
       store('bridge-intro', '1');
       var done = false;
-      var finish = function () { if (done) return; done = true; intro.remove(); heroGo(); };
+      var finish = function () { if (done) return; done = true; intro.remove(); heroGo(); linesGo(); };
       setTimeout(heroGo, 650);
       intro.addEventListener('animationend', function (e) { if (e.target === intro) finish(); });
       intro.addEventListener('click', function () { intro.classList.add('skip-now'); setTimeout(finish, 320); });
@@ -65,7 +80,7 @@
     }
   }
 
-  if (!intro) heroGo();
+  if (!intro) { heroGo(); linesGo(); }
 
   /* ---------- reveal on scroll ---------- */
   var revealEls = $$('[data-reveal], .bar-row');
