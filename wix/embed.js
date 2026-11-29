@@ -1,5 +1,5 @@
 (function(){var s=document.currentScript,base=s.src.replace(/wix\/[^\/]*\.js.*$/,''),page=s.getAttribute('data-page'),part=parseInt(s.getAttribute('data-part')||'0',10);
-var d=document,h=d.documentElement,win=window;h.lang='en';h.className='no-js';
+var d=document,h=d.documentElement,win=window;h.lang='en';h.className='';
 var W=win.innerWidth;if(W>=1000&&W<1280){h.style.zoom=(W/1280).toFixed(4);}
 function zm(){return parseFloat(h.style.zoom)||1}
 /* Wix caps an embed at 9999px, so long pages are split into stacked embeds of equal height.
@@ -11,8 +11,9 @@ win.addEventListener('resize',slice);
 /* the intro plays on every visit to the homepage (it is about a second long and a click skips it) */
 if(part)h.setAttribute('data-skip-intro','');else{try{sessionStorage.removeItem('bridge-intro')}catch(e){}}
 var m=d.createElement('meta');m.name='viewport';m.content='width=device-width,initial-scale=1';d.head.appendChild(m);
-var l=d.createElement('link');l.rel='stylesheet';l.href=base+'assets/css/bridge.css';d.head.appendChild(l);
-var w=d.createElement('link');w.rel='stylesheet';w.href=base+'wix/wix.css';d.head.appendChild(w);
+/* the page is shown only once both stylesheets have loaded, so nothing flashes unstyled or half-animated */
+function css(href){return new Promise(function(ok){var k=d.createElement('link');k.rel='stylesheet';k.href=href;k.onload=k.onerror=function(){ok()};d.head.appendChild(k);setTimeout(ok,4000);});}
+var styled=Promise.all([css(base+'assets/css/bridge.css'),css(base+'wix/wix.css')]);
 /* in-page links (#fit, #talk ...): the target may sit in a sibling slice, so ask the slice that shows it to scroll */
 var bc=null;try{bc=new BroadcastChannel('bridge-'+page)}catch(e){}
 var ua=navigator.userAgent,wk=/AppleWebKit/.test(ua)&&!/Chrome\/|Chromium|Android|Edg\//.test(ua);
@@ -32,8 +33,9 @@ function fitIntro(){var it=d.querySelector('.intro');if(!it||part||!('Intersecti
  var o=new IntersectionObserver(function(es){var e=es[0],r=e.intersectionRect,z=zm();if(r.height<40)return;
   it.style.top=Math.max(0,Math.round((r.top-e.boundingClientRect.top)/z))+'px';it.style.height=Math.round(r.height/z)+'px';it.style.bottom='auto';o.disconnect();},{threshold:th});
  o.observe(it);setTimeout(function(){o.disconnect()},1500);}
-fetch(base+'wix/pages/'+page+'.html',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){
+var html=fetch(base+'wix/pages/'+page+'.html',{cache:'no-cache'}).then(function(r){return r.text()});
+Promise.all([html,styled]).then(function(v){var t=v[0];
  d.body.innerHTML=t;d.body.style.background='';d.body.setAttribute('data-wix-page',page);slice();fitIntro();
  [].forEach.call(d.querySelectorAll('a[href^="mailto:"],a[href^="tel:"]'),function(a){a.target='_top'});
- var j=d.createElement('script');j.src=base+'assets/js/bridge.js';d.body.appendChild(j);});
+ var j=d.createElement('script');j.src=base+'assets/js/bridge.js';j.onerror=function(){h.className='no-js'};d.body.appendChild(j);});
 })();
