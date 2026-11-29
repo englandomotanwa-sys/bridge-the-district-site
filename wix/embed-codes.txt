@@ -1,0 +1,59 @@
+== about
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="about"></script></body></html>
+
+== bridge-to-the-future
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="bridge-to-the-future"></script></body></html>
+
+== community
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="community"></script></body></html>
+
+== contact-bottom
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="contact-bottom"></script></body></html>
+
+== contact-top
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="contact-top"></script></body></html>
+
+== donate-bottom
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="donate-bottom"></script></body></html>
+
+== donate-top
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="donate-top"></script></body></html>
+
+== events
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="events"></script></body></html>
+
+== fellowship
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="fellowship"></script></body></html>
+
+== get-involved
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="get-involved"></script></body></html>
+
+== impact
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="impact"></script></body></html>
+
+== index
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="index"></script></body></html>
+
+== leadership
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="leadership"></script></body></html>
+
+== media-kit
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="media-kit"></script></body></html>
+
+== news
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="news"></script></body></html>
+
+== opportunity
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="opportunity"></script></body></html>
+
+== our-work
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="our-work"></script></body></html>
+
+== partner
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="partner"></script></body></html>
+
+== privacy
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="privacy"></script></body></html>
+
+== schools
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#071426"><script src="https://englandomotanwa-sys.github.io/bridge-the-district-site/wix/embed.js" data-page="schools"></script></body></html>

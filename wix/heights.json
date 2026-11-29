@@ -1,0 +1,82 @@
+{
+ "about": {
+  "desktop": 6305,
+  "mobile": 12217
+ },
+ "bridge-to-the-future": {
+  "desktop": 5103,
+  "mobile": 8958
+ },
+ "community": {
+  "desktop": 4223,
+  "mobile": 5902
+ },
+ "contact-bottom": {
+  "desktop": 499,
+  "mobile": 1428
+ },
+ "contact-top": {
+  "desktop": 1399,
+  "mobile": 1602
+ },
+ "donate-bottom": {
+  "desktop": 1407,
+  "mobile": 2589
+ },
+ "donate-top": {
+  "desktop": 1322,
+  "mobile": 1714
+ },
+ "events": {
+  "desktop": 2892,
+  "mobile": 3888
+ },
+ "fellowship": {
+  "desktop": 5453,
+  "mobile": 10414
+ },
+ "get-involved": {
+  "desktop": 2695,
+  "mobile": 4492
+ },
+ "impact": {
+  "desktop": 5514,
+  "mobile": 8965
+ },
+ "index": {
+  "desktop": 12732,
+  "mobile": 18756
+ },
+ "leadership": {
+  "desktop": 4290,
+  "mobile": 6082
+ },
+ "media-kit": {
+  "desktop": 4558,
+  "mobile": 7578
+ },
+ "news": {
+  "desktop": 3572,
+  "mobile": 6190
+ },
+ "opportunity": {
+  "desktop": 4807,
+  "mobile": 7001
+ },
+ "our-work": {
+  "desktop": 5720,
+  "mobile": 9521
+ },
+ "partner": {
+  "desktop": 4724,
+  "mobile": 7540
+ },
+ "privacy": {
+  "desktop": 1889,
+  "mobile": 3013
+ },
+ "schools": {
+  "desktop": 3837,
+  "mobile": 6071
+ }
+}

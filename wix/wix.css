@@ -1,0 +1,86 @@
+/* adjustments when running inside a Wix "Embed HTML" box */
+html,body{margin:0;min-height:100%}
+body{display:flex;flex-direction:column;min-height:100vh}
+body>main{flex:1 0 auto}
+.hdr{position:relative}
+.skip{display:none}
+/* the intro covers only the first screen inside the embed */
+.intro{position:absolute;height:100vh;max-height:900px}
+@media(min-width:1000px){:root{
+  --fs-body:clamp(17px,13.4px + 12px,19px);
+  --fs-lede:clamp(19px,14.1px + 13px,23px);
+  --fs-h1:clamp(44px,71.7px,92px); --fs-h2:clamp(32px,46.1px,58px); --fs-h3:clamp(21px,20.5px,27px);
+  --section:clamp(80px,128.0px,152px); --gutter:clamp(20px,51.2px,40px)}
+h2.display,.display{font-size:clamp(42px,71.7px,88px)}
+.section.tight{padding:clamp(56px,76.8px,88px) 0}
+.grid-2{gap:clamp(32px,64.0px,80px)}
+.split{gap:clamp(32px,76.8px,96px)}
+.grid-3{gap:clamp(32px,51.2px,56px)}
+.statement{font:300 clamp(26px,34.6px,42px)/1.28 var(--body)}
+.kicker{font:800 clamp(15px,12.8px,17px)/1 var(--display)}
+.section-head{margin-bottom:clamp(40px,64.0px,72px)}
+.intro .word{font:800 clamp(64px,166.4px,200px)/.9 var(--display)}
+.intro .sub-word{margin-top:clamp(8px,15.4px,16px);font:500 clamp(20px,38.4px,44px)/1 var(--body)}
+.hero-in{gap:clamp(32px,64.0px,80px);padding-top:clamp(56px,102.4px,120px);padding-bottom:clamp(56px,89.6px,104px)}
+.hero h1{font-size:clamp(46px,76.8px,96px)}
+.page-hero .wrap{padding-top:clamp(56px,89.6px,104px);padding-bottom:clamp(56px,89.6px,96px)}
+.page-hero h1{font-size:clamp(42px,69.1px,88px)}
+.page-hero:not(.has-photo) .wrap{padding-bottom:clamp(88px,115.2px,132px)}
+.page-hero.has-photo .wrap{gap:clamp(32px,64.0px,72px)}
+.ph-lines{width:min(512.0px,560px)}
+.reach-grid{gap:clamp(40px,76.8px,96px)}
+.big-num{font:800 clamp(130px,217.6px,250px)/.8 var(--display)}
+.reach h2{font-size:clamp(28px,38.4px,44px)}
+.stats b{font:800 clamp(46px,58.9px,70px)/1 var(--display)}
+.route-map{padding-top:clamp(0px,38.4px,48px)}
+.route-panel h3{font-size:clamp(26px,30.7px,36px)}
+.programs h3{font-size:clamp(22px,25.6px,30px)}
+.story .txt{padding:clamp(40px,76.8px,88px) clamp(28px,64.0px,80px)}
+.story .txt h3{font-size:clamp(26px,33.3px,40px)}
+.compare .trk-h b{font:800 clamp(22px,25.6px,30px)/1.05 var(--display)}
+.inst b{font:800 clamp(19px,20.5px,23px)/1.2 var(--display)}
+.btf-mark{font:900 clamp(44px,94.7px,124px)/.88 var(--display)}
+.chapter h3{font-size:clamp(22px,24.3px,28px)}
+.story .statpanel{padding:clamp(40px,64.0px,72px)}
+.statpanel b{font:800 clamp(64px,89.6px,110px)/.9 var(--display)}
+.path-panel h3{font-size:clamp(28px,35.8px,42px)}
+.news h3{font-size:clamp(20px,23.0px,26px)}
+.fit b{font:800 clamp(22px,28.2px,32px)/1.1 var(--display)}
+.chapter-head h2{font-size:clamp(30px,41.0px,50px)}
+.defs b{font:800 clamp(44px,51.2px,64px)/1 var(--display)}
+.bline-head{margin-bottom:clamp(28px,51.2px,44px)}
+.bline-head b{font:800 clamp(22px,28.2px,28px)/1 var(--display)}
+.bline-legend{margin-top:clamp(28px,51.2px,40px)}
+.ftr-map{padding:clamp(52px,76.8px,80px) 0 clamp(44px,64.0px,64px)}
+.ftr-cols{padding:clamp(52px,76.8px,80px) 0 40px}
+.next .wrap{padding-top:clamp(48px,64.0px,72px);padding-bottom:clamp(48px,64.0px,72px)}
+.next h2{font-size:clamp(28px,38.4px,44px)}
+.hero2{padding-top:clamp(48px,89.6px,104px)}
+.hero-kicker{margin:0 0 clamp(20px,30.7px,32px)}
+.hero-h{font-size:clamp(50px,110.1px,148px)}
+.hero-lines{margin:clamp(28px,51.2px,56px) 0 0;height:clamp(64px,115.2px,150px)}
+.hero-low{gap:clamp(32px,64.0px,80px);padding-top:clamp(40px,64.0px,72px);padding-bottom:clamp(56px,89.6px,104px)}
+.hero-lede{font:300 clamp(21px,21.8px,27px)/1.42 var(--body)}
+.hero-facts2{margin:clamp(36px,51.2px,56px) 0 0}
+.hero-facts2 dt{font:800 clamp(30px,33.3px,40px)/1 var(--display)}
+.gap-grid{gap:clamp(32px,76.8px,96px);margin-top:clamp(40px,64.0px,72px)}
+.reach-grid2{gap:clamp(32px,76.8px,96px)}
+.reach .big-num{font-size:clamp(150px,281.6px,340px)}
+.reach-h{font:300 clamp(22px,25.0px,31px)/1.32 var(--body)}
+.mini-stats b{font:800 clamp(36px,43.5px,52px)/1 var(--display)}
+.feature-txt{padding:clamp(56px,89.6px,112px) 0}
+.feature-box h2{font-size:clamp(34px,48.6px,60px)}
+.pair{gap:clamp(16px,25.6px,28px)}
+.pair-txt{padding:clamp(24px,38.4px,40px)}
+.pair-txt h3{font-size:clamp(22px,24.3px,28px)}
+.pair-dark .statpanel2{padding:clamp(20px,38.4px,36px)}
+.statpanel2 b{font:800 clamp(56px,76.8px,96px)/.85 var(--display)}
+.fel-grid{gap:clamp(32px,76.8px,96px)}
+.invest-head{gap:24px clamp(32px,76.8px,96px)}
+.invest-head .statement{font-size:clamp(22px,25.6px,30px)}
+.invest-list{margin-top:clamp(48px,76.8px,88px)}
+.iv-n{font:800 clamp(44px,56.3px,72px)/1 var(--display)}
+.news-head{margin-bottom:clamp(28px,38.4px,44px)}
+.news-head h2{font-size:clamp(32px,38.4px,48px)}
+.btf-top{gap:32px clamp(32px,76.8px,96px);margin-bottom:clamp(48px,76.8px,88px)}
+.hero-fig img{aspect-ratio:auto;height:540px}.feature{min-height:780px}}
