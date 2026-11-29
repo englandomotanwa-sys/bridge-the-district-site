@@ -82,6 +82,16 @@
 
   if (!intro) { heroGo(); linesGo(); }
 
+  /* ---------- footer: a link listed twice becomes the mailing-list link (same line count, so no page height changes) ---------- */
+  $$('.ftr ul').forEach(function (ul) {
+    var seen = {};
+    [].slice.call(ul.querySelectorAll('li > a')).forEach(function (a) {
+      var k = a.getAttribute('href') + '|' + a.textContent.trim();
+      if (!seen[k]) { seen[k] = 1; return; }
+      a.href = 'https://www.bridgethedistrict.org/newsletter'; a.target = '_top'; a.textContent = 'Join the mailing list';
+    });
+  });
+
   /* ---------- reveal on scroll ---------- */
   var revealEls = $$('[data-reveal], .bar-row');
   if ('IntersectionObserver' in window && !reduce) {
