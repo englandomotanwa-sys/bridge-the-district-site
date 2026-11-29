@@ -1,15 +1,33 @@
 (function(){var s=document.currentScript,base=s.src.replace(/wix\/[^\/]*\.js.*$/,''),page=s.getAttribute('data-page'),part=parseInt(s.getAttribute('data-part')||'0',10);
-var d=document,h=d.documentElement;h.lang='en';h.className='no-js';
-var W=window.innerWidth;if(W>=1000&&W<1280){h.style.zoom=(W/1280).toFixed(4);}
+var d=document,h=d.documentElement,win=window;h.lang='en';h.className='no-js';
+var W=win.innerWidth;if(W>=1000&&W<1280){h.style.zoom=(W/1280).toFixed(4);}
+function zm(){return parseFloat(h.style.zoom)||1}
 /* Wix caps an embed at 9999px, so long pages are split into stacked embeds of equal height.
-   Embed N renders the whole page and shifts it up by N x its own height, so the slices join seamlessly. */
-function slice(){if(!part)return;var z=parseFloat(h.style.zoom)||1;h.style.overflow='hidden';
- d.body.style.transform='translateY('+(-part*window.innerHeight/z)+'px)';}
-window.addEventListener('resize',slice);
+   Embed N renders the whole page and shifts it up by N x its own height, so the slices join seamlessly.
+   The body is position:fixed (wix.css), so an embed's own document never scrolls: only the Wix page does. */
+function slice(){if(part)d.body.style.transform='translateY('+(-part*win.innerHeight/zm())+'px)';}
+win.addEventListener('resize',slice);
+/* only the first slice plays the intro; otherwise a later slice can mark it as seen first */
+if(part)h.setAttribute('data-skip-intro','');
 var m=d.createElement('meta');m.name='viewport';m.content='width=device-width,initial-scale=1';d.head.appendChild(m);
 var l=d.createElement('link');l.rel='stylesheet';l.href=base+'assets/css/bridge.css';d.head.appendChild(l);
 var w=d.createElement('link');w.rel='stylesheet';w.href=base+'wix/wix.css';d.head.appendChild(w);
+/* in-page links (#fit, #talk ...): the target may sit in a sibling slice, so ask the slice that shows it to scroll */
+var bc=null;try{bc=new BroadcastChannel('bridge-'+page)}catch(e){}
+function absY(el){var y=0;while(el){y+=el.offsetTop;el=el.offsetParent}return y}
+function go(id,sm){var el=d.getElementById(id);if(!el)return false;var H=win.innerHeight/zm(),y=absY(el)-part*H;
+ if(y<0||y>=H-1)return false;el.scrollIntoView({behavior:sm?'smooth':'auto',block:'start'});return true}
+d.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;
+ var id=decodeURIComponent(a.getAttribute('href').slice(1));if(!id)return;e.preventDefault();
+ var sm=!(win.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);if(!go(id,sm)&&bc)bc.postMessage({id:id,sm:sm});});
+if(bc)bc.onmessage=function(e){if(e.data&&e.data.id)go(e.data.id,e.data.sm)};
+/* centre the intro on the part of the embed the visitor can actually see (the phone screen), not the whole embed */
+function fitIntro(){var it=d.querySelector('.intro');if(!it||part||!('IntersectionObserver' in win))return;var th=[],i;for(i=0;i<=50;i++)th.push(i/50);
+ var o=new IntersectionObserver(function(es){var e=es[0],r=e.intersectionRect,z=zm();if(r.height<40)return;
+  it.style.top=Math.max(0,Math.round((r.top-e.boundingClientRect.top)/z))+'px';it.style.height=Math.round(r.height/z)+'px';it.style.bottom='auto';o.disconnect();},{threshold:th});
+ o.observe(it);setTimeout(function(){o.disconnect()},1500);}
 fetch(base+'wix/pages/'+page+'.html',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(t){
- d.body.innerHTML=t;d.body.style.background='';d.body.setAttribute('data-wix-page',page);slice();
+ d.body.innerHTML=t;d.body.style.background='';d.body.setAttribute('data-wix-page',page);slice();fitIntro();
+ [].forEach.call(d.querySelectorAll('a[href^="mailto:"],a[href^="tel:"]'),function(a){a.target='_top'});
  var j=d.createElement('script');j.src=base+'assets/js/bridge.js';d.body.appendChild(j);});
 })();
