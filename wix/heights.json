@@ -16,8 +16,8 @@
   "mobile": 1428
  },
  "contact-top": {
-  "desktop": 1399,
-  "mobile": 1602
+  "desktop": 1571,
+  "mobile": 1635
  },
  "donate-bottom": {
   "desktop": 1407,
@@ -78,5 +78,13 @@
  "schools": {
   "desktop": 3837,
   "mobile": 6071
+ },
+ "thanks-bottom": {
+  "desktop": 1319,
+  "mobile": 2564
+ },
+ "thanks-top": {
+  "desktop": 634,
+  "mobile": 661
  }
 }
