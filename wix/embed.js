@@ -13,7 +13,8 @@ if(part)h.setAttribute('data-skip-intro','');else{try{sessionStorage.removeItem(
 var m=d.createElement('meta');m.name='viewport';m.content='width=device-width,initial-scale=1';d.head.appendChild(m);
 /* the page is shown only once both stylesheets have loaded, so nothing flashes unstyled or half-animated */
 function css(href){return new Promise(function(ok){var k=d.createElement('link');k.rel='stylesheet';k.href=href;k.onload=k.onerror=function(){ok()};d.head.appendChild(k);setTimeout(ok,4000);});}
-var styled=Promise.all([css(base+'assets/css/bridge.css'),css(base+'wix/wix.css')]);
+var ver='?v='+Math.floor(Date.now()/3e5);/* refresh styles within five minutes of an update */
+var styled=Promise.all([css(base+'assets/css/bridge.css'+ver),css(base+'wix/wix.css'+ver)]);
 /* in-page links (#fit, #talk ...): the target may sit in a sibling slice, so ask the slice that shows it to scroll */
 var bc=null;try{bc=new BroadcastChannel('bridge-'+page)}catch(e){}
 var ua=navigator.userAgent,wk=/AppleWebKit/.test(ua)&&!/Chrome\/|Chromium|Android|Edg\//.test(ua);
