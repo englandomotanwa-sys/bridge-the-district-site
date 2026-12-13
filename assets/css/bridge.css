@@ -686,3 +686,4 @@ button{font:inherit;color:inherit}
 .intro .word{letter-spacing:.16em;padding-left:.16em}
 @media(min-width:1000px){.hero-h--desc .l1{white-space:nowrap}}
 /* no hover photos over the program list: they covered the text */.programs .thumb{display:none!important}
+/* Track Leads: equal rows (9 across on desktop, 3 by 3 below) */.leads{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px}@media(min-width:1000px){.leads{grid-template-columns:repeat(9,minmax(0,1fr));max-width:none;gap:24px 16px}.leads figcaption{font-size:14px}}
