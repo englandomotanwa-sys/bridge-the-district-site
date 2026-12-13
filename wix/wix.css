@@ -85,3 +85,5 @@ h2.display,.display{font-size:clamp(42px,71.7px,88px)}
 .news-head h2{font-size:clamp(32px,38.4px,48px)}
 .btf-top{gap:32px clamp(32px,76.8px,96px);margin-bottom:clamp(48px,76.8px,88px)}
 .hero-fig img{aspect-ratio:auto;height:540px}.feature{min-height:780px}}
+
+.hero-h.hero-h--desc{font-size:68px}@media(max-width:900px){.hero-h.hero-h--desc{font-size:48px}}@media(max-width:560px){.hero-h.hero-h--desc{font-size:34px}}
