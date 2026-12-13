@@ -161,8 +161,18 @@
       segs.push({ el: $('#r-ret-' + i, svg), line: i, ret: true });
     });
     segs.forEach(function (s) { s.len = s.el.getTotalLength(); });
-    var total = segs.reduce(function (a, s) { return a + s.len; }, 0);
-    var user = -1, current = -1, dist = 0, last = 0, running = false, visible = true;
+    // seg = index into segs, off = distance travelled within that segment
+    var user = -1, current = -1, seg = 0, off = 0, last = 0, running = false, visible = true;
+    // which segment comes after k. Autoplay runs through all three laps in order.
+    // Once a line is chosen, the dot laps that line only: line -> trunk -> the return
+    // path that ends at the start of the chosen line (return k ends at line k+1).
+    function nextSeg(k) {
+      if (user < 0) return (k + 1) % segs.length;
+      var lineSeg = user * 3, trunkSeg = user * 3 + 1, retSeg = ((user + 2) % 3) * 3 + 2;
+      if (k === lineSeg) return trunkSeg;
+      if (k === trunkSeg) return retSeg;
+      return lineSeg;
+    }
     function highlight(i) {
       if (i === current) return; current = i;
       lines.forEach(function (n, j) {
@@ -171,37 +181,37 @@
       });
       if (user < 0 && tabsBox && tabsBox._pick) { var tab = $$('[role=tab]', tabsBox)[i]; if (tab && tab.getAttribute('aria-selected') !== 'true') tabsBox._pick(tab); }
     }
-    function place(dd) {
-      var acc = 0;
-      for (var k = 0; k < segs.length; k++) {
-        if (dd <= acc + segs[k].len) {
-          var p = segs[k].el.getPointAtLength(dd - acc);
-          dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
-          highlight(user >= 0 ? user : segs[k].line);
-          return;
-        }
-        acc += segs[k].len;
-      }
+    function place() {
+      var p = segs[seg].el.getPointAtLength(Math.min(off, segs[seg].len));
+      dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y);
+      highlight(user >= 0 ? user : segs[seg].line);
     }
     var speed = 150; // svg units per second
     function frame(t) {
       if (!running) return;
       var dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
-      dist = (dist + dt * speed) % total; place(dist);
+      off += dt * speed;
+      while (off > segs[seg].len) { off -= segs[seg].len; seg = nextSeg(seg); }
+      place();
       requestAnimationFrame(frame);
     }
     function start() { if (running || reduce || !visible || d.hidden) return; running = true; last = 0; requestAnimationFrame(frame); }
     function stop() { running = false; }
     if (reduce) { var hub = $('.hub circle', svg); dot.setAttribute('cx', hub.getAttribute('cx')); dot.setAttribute('cy', hub.getAttribute('cy')); highlight(0); }
     else {
-      place(0);
+      place();
       if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible ? start() : stop(); }, { threshold: 0.15 }).observe(box);
       d.addEventListener('visibilitychange', function () { d.hidden ? stop() : start(); });
       start();
     }
     // user choice: tabs or stations
-    function choose(i) { user = i; current = -1; highlight(i); var tab = $$('[role=tab]', tabsBox)[i]; if (tab) tabsBox._pick(tab); }
-    $$('[role=tab]', tabsBox).forEach(function (t, i) { t.addEventListener('click', function () { user = i; current = -1; highlight(i); }); });
+    // move the dot onto the chosen line's track right away, even mid-run
+    function jumpTo(i) {
+      user = i; current = -1; seg = i * 3; off = 0; last = 0;
+      if (reduce) highlight(i); else place();
+    }
+    function choose(i) { jumpTo(i); var tab = $$('[role=tab]', tabsBox)[i]; if (tab) tabsBox._pick(tab); }
+    $$('[role=tab]', tabsBox).forEach(function (t, i) { t.addEventListener('click', function () { jumpTo(i); }); });
     $$('.stn', svg).forEach(function (st) {
       var i = +st.getAttribute('data-i');
       st.addEventListener('click', function () { choose(i); });
