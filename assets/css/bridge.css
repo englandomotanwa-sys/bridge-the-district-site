@@ -259,7 +259,8 @@ button{font:inherit;color:inherit}
 .route-map .stn text,.route-map .lbl{fill:#fff;font:700 20px var(--body)}
 .route-map .hub circle{fill:#fff;stroke:var(--navy);stroke-width:6}
 .route-map .hub text{fill:var(--navy);font:800 15px var(--display);letter-spacing:.04em}
-.route-map .dest circle{fill:var(--yellow);stroke:#fff;stroke-width:5}
+.route-map .dest circle{fill:none;stroke:#fff;stroke-width:5}
+/* Access is where all three lines meet, so it carries all three colors blended together */
 .route-map .train{fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.9))}
 .route-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--s4)}
 .route-tabs button{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;background:transparent;color:#fff;border:1.5px solid var(--rule-d);border-radius:999px;font:700 15px/1 var(--body);cursor:pointer;transition:border-color .2s,background .2s}
@@ -269,7 +270,7 @@ button{font:inherit;color:inherit}
 .route-panel p{color:#D9E2EE}
 .route-panel .meta{font-size:15px;color:var(--muted-d);margin-top:var(--s2)}
 .route-dest{display:flex;gap:16px;align-items:flex-start;margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--rule-d);font-size:16px;color:#D9E2EE}
-.route-dest i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--yellow);margin-top:4px;box-shadow:0 0 0 4px rgba(255,195,0,.2)}
+.route-dest i{flex:none;width:18px;height:18px;border-radius:50%;background:conic-gradient(from 210deg,var(--red),var(--yellow),var(--blue),var(--red));margin-top:4px;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
 @media(max-width:960px){.route{grid-template-columns:1fr}}
 @media(max-width:700px){.route-map .stn text,.route-map .lbl{font-size:36px}.route-map .hub text{font-size:17px}.route-map .stn text{transform:translateY(-6px)}}
 
