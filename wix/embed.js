@@ -48,5 +48,5 @@ var html=fetch(base+'wix/pages/'+page+'.html',{cache:'no-cache'}).then(function(
 Promise.all([html,styled]).then(function(v){var t=v[0];
  d.body.innerHTML=t;d.body.style.background='';d.body.setAttribute('data-wix-page',page);slice();fitIntro();pendingJump();
  [].forEach.call(d.querySelectorAll('a[href^="mailto:"],a[href^="tel:"]'),function(a){a.target='_top'});
- var j=d.createElement('script');j.src=base+'assets/js/bridge.js';j.onerror=function(){h.className='no-js'};d.body.appendChild(j);});
+ var j=d.createElement('script');j.src=base+'assets/js/bridge.js'+ver;j.onerror=function(){h.className='no-js'};d.body.appendChild(j);});
 })();
