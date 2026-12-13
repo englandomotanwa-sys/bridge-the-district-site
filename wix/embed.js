@@ -29,6 +29,16 @@ d.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('
  var id=decodeURIComponent(a.getAttribute('href').slice(1));if(!id)return;e.preventDefault();
  var sm=!(win.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);if(!go(id,sm)&&bc)bc.postMessage({id:id,sm:sm});});
 if(bc)bc.onmessage=function(e){if(e.data&&e.data.id)go(e.data.id,e.data.sm)};
+/* menu links to a section of another page (about#team, partner#pathways): Wix pages cannot pass the #section into the embed,
+   so remember the jump in storage shared by every BRIDGE embed, and the embed on the next page scrolls there once it renders */
+d.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href*="bridgethedistrict.org/"][href*="#"]'):null;if(!a)return;
+ var m=a.getAttribute('href').match(/bridgethedistrict\.org\/([a-z0-9-]*)#([A-Za-z0-9_-]+)/);if(!m)return;var tp=m[1]||'index',id=m[2];
+ if(tp===page||(tp==='index'&&page==='index')){e.preventDefault();if(!go(id,true)&&bc)bc.postMessage({id:id,sm:true});return;}
+ try{localStorage.setItem('bridge-jump',JSON.stringify({p:tp,id:id,t:Date.now()}))}catch(x){}},true);
+function pendingJump(){var j=null;try{j=JSON.parse(localStorage.getItem('bridge-jump')||'null')}catch(x){}
+ if(!j||j.p!==page||Date.now()-j.t>20000)return;
+ setTimeout(function(){if(go(j.id,false)){try{localStorage.removeItem('bridge-jump')}catch(x){}}else if(bc){bc.postMessage({id:j.id,sm:false})}},700);
+ setTimeout(function(){try{localStorage.removeItem('bridge-jump')}catch(x){}},4000);}
 /* centre the intro on the part of the embed the visitor can actually see (the phone screen), not the whole embed */
 function fitIntro(){var it=d.querySelector('.intro');if(!it||part||!('IntersectionObserver' in win))return;var th=[],i;for(i=0;i<=50;i++)th.push(i/50);
  var o=new IntersectionObserver(function(es){var e=es[0],r=e.intersectionRect,z=zm();if(r.height<40)return;
@@ -36,7 +46,7 @@ function fitIntro(){var it=d.querySelector('.intro');if(!it||part||!('Intersecti
  o.observe(it);setTimeout(function(){o.disconnect()},1500);}
 var html=fetch(base+'wix/pages/'+page+'.html',{cache:'no-cache'}).then(function(r){return r.text()});
 Promise.all([html,styled]).then(function(v){var t=v[0];
- d.body.innerHTML=t;d.body.style.background='';d.body.setAttribute('data-wix-page',page);slice();fitIntro();
+ d.body.innerHTML=t;d.body.style.background='';d.body.setAttribute('data-wix-page',page);slice();fitIntro();pendingJump();
  [].forEach.call(d.querySelectorAll('a[href^="mailto:"],a[href^="tel:"]'),function(a){a.target='_top'});
  var j=d.createElement('script');j.src=base+'assets/js/bridge.js';j.onerror=function(){h.className='no-js'};d.body.appendChild(j);});
 })();
